@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { positionGeometry } from "three/tsl";
 
 // Canvas
 const canvas = document.querySelector("canvas.webgl");
@@ -30,10 +29,19 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.setSize(sizes.width, sizes.height);
 
+// Time
+let time = Date.now(); // Store the initial timestamp to calculate frame-to-frame time differences
+
 // Animations
 const tick = () => {
+  // Time
+  const currentTime = Date.now(); // Get the current time at the start of each frame
+  const deltaTime = currentTime - time; // Compute how much time passed since the last frame
+  time = currentTime; // Update the previous time for the next frame
+
   // Update objects
-  mesh.rotation.y += 0.01;
+  // Use deltaTime for consistent rotation speed across different frame rates
+  mesh.rotation.y += 0.001 * deltaTime;
 
   // Render
   renderer.render(scene, camera);
