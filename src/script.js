@@ -29,19 +29,17 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.setSize(sizes.width, sizes.height);
 
-// Time
-let time = Date.now(); // Store the initial timestamp to calculate frame-to-frame time differences
+// Clock
+const clock = new THREE.Clock(); // THREE.Clock automatically tracks elapsed time since creation
 
 // Animations
 const tick = () => {
-  // Time
-  const currentTime = Date.now(); // Get the current time at the start of each frame
-  const deltaTime = currentTime - time; // Compute how much time passed since the last frame
-  time = currentTime; // Update the previous time for the next frame
+  // Using Clock simplifies timing — no need to manually compute deltaTime or manage timestamps
+  const elapsedTime = clock.getElapsedTime(); // Get total time (in seconds) since the clock started
 
   // Update objects
-  // Use deltaTime for consistent rotation speed across different frame rates
-  mesh.rotation.y += 0.001 * deltaTime;
+  // Rotate the cube based on total elapsed time for smooth, frame-independent motion
+  mesh.rotation.y = elapsedTime * Math.PI * 2;
 
   // Render
   renderer.render(scene, camera);
