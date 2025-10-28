@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import gsap from "gsap";
 
 // Canvas
 const canvas = document.querySelector("canvas.webgl");
@@ -32,6 +33,9 @@ renderer.setSize(sizes.width, sizes.height);
 // Clock
 const clock = new THREE.Clock(); // THREE.Clock automatically tracks elapsed time since creation
 
+gsap.to(mesh.position, { duration: 1, delay: 1, x: 2 });
+gsap.to(mesh.position, { duration: 1, delay: 2, x: 0 });
+
 // Animations
 const tick = () => {
   // Using Clock simplifies timing — no need to manually compute deltaTime or manage timestamps
@@ -40,9 +44,9 @@ const tick = () => {
   // Update objects
   // Move the camera in a circular path around the cube using sine and cosine of elapsed time
   // Keep the camera always looking at the cube for a dynamic orbital view
-  camera.position.y = Math.sin(elapsedTime);
-  camera.position.x = Math.cos(elapsedTime);
-  camera.lookAt(mesh.position);
+  //   camera.position.y = Math.sin(elapsedTime);
+  //   camera.position.x = Math.cos(elapsedTime);
+  //   camera.lookAt(mesh.position);
 
   // Render
   renderer.render(scene, camera);
