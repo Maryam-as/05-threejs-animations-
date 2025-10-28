@@ -38,8 +38,11 @@ const tick = () => {
   const elapsedTime = clock.getElapsedTime(); // Get total time (in seconds) since the clock started
 
   // Update objects
-  // Rotate the cube based on total elapsed time for smooth, frame-independent motion
-  mesh.rotation.y = elapsedTime * Math.PI * 2;
+  // Move the camera in a circular path around the cube using sine and cosine of elapsed time
+  // Keep the camera always looking at the cube for a dynamic orbital view
+  camera.position.y = Math.sin(elapsedTime);
+  camera.position.x = Math.cos(elapsedTime);
+  camera.lookAt(mesh.position);
 
   // Render
   renderer.render(scene, camera);
